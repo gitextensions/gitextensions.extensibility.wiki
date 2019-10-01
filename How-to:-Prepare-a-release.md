@@ -1,0 +1,15 @@
+- Create a milestone with the full version number `MAJOR.MINOR.PATCH(-SUFFIX)` in the official repo:
+  - Check that all closed [issues](https://github.com/gitextensions/gitextensions.extensibility/issues?q=is%3Aissue+is%3Aclosed) and [PRs](https://github.com/gitextensions/gitextensions.extensibility/pulls?q=is%3Apr+is%3Aclosed) are associated to this milestone.
+  - Move remaining open [issues](https://github.com/gitextensions/gitextensions.extensibility/issues) and [PRs](https://github.com/gitextensions/gitextensions.extensibility/pulls) to a future milestone.
+  - Close the milestone.
+- Create a branch `release/MAJOR.MINOR` in the official repo:
+  - Base the current release branch on the previous release branch
+  - Bump `version` and `version_suffix` in `appveyor.yml` in master branch (if not yet done).
+  - Merge master branch into current release branch.
+  - Verify that everything builds correctly.
+- Create the final build artifacts:
+  - Download the artifact from https://ci.appveyor.com.
+- Create a release `Version MAJOR.MINOR.PATCH(-SUFFIX)` in the official repo:
+  - Tag the version with `vMAJOR.MINOR.PATCH(-SUFFIX)` on current release branch.
+  - Attach the artifact.
+- Upload to https://www.nuget.org
